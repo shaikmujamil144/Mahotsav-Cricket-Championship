@@ -1,0 +1,277 @@
+{
+  "info": {
+    "name": "Mahotsav Cricket Management API",
+    "description": "API collection for Cricket Championship Qualifier Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "Create Team",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamName\": \"VFSTR Warriors\",\n  \"instituteName\": \"VFSTR\",\n  \"captain\": \"John Doe\",\n  \"viceCaptain\": \"Jane Smith\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/teams",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "teams"]
+            }
+          }
+        },
+        {
+          "name": "Get All Teams",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8081/api/teams",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "teams"]
+            }
+          }
+        },
+        {
+          "name": "Get Team by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/teams/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Teams by Institute",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/teams/institute/VFSTR",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "institute", "VFSTR"]
+            }
+          }
+        },
+        {
+          "name": "Update Team",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teamName\": \"VFSTR Warriors Updated\",\n  \"instituteName\": \"VFSTR\",\n  \"captain\": \"John Doe\",\n  \"viceCaptain\": \"Jane Smith\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/teams/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "1"]
+            }
+          }
+        },
+        {
+          "name": "Assign Team to Pool",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"poolNumber\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/teams/1/pool",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "1", "pool"]
+            }
+          }
+        },
+        {
+          "name": "Get Teams by Pool",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/teams/pool/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "pool", "1"]
+            }
+          }
+        },
+        {
+          "name": "Promote Team",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "http://localhost:8080/api/teams/1/promote",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "1", "promote"]
+            }
+          }
+        },
+        {
+          "name": "Get Promoted Teams",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/teams/promoted",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "promoted"]
+            }
+          }
+        },
+        {
+          "name": "Delete Team",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8080/api/teams/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "teams", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "Add Player to Team",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahul Kumar\",\n  \"registrationNumber\": \"21BCE1234\",\n  \"year\": 2,\n  \"branch\": \"CSE\",\n  \"section\": \"A\",\n  \"mobileNumber\": \"9876543210\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/players/team/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "players", "team", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get All Players",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/players",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "players"]
+            }
+          }
+        },
+        {
+          "name": "Get Player by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/players/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "players", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Players by Team",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/api/players/team/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "players", "team", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Player",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahul Kumar Updated\",\n  \"year\": 3,\n  \"branch\": \"CSE\",\n  \"section\": \"B\",\n  \"mobileNumber\": \"9876543210\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/players/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "players", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Player",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8080/api/players/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "players", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahotsav Cricket Championship Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏏 Mahotsav Cricket Championship</h1>
+                <p>Qualifier Management System</p>
+            </div>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <h3 id="total-teams">0</h3>
+                    <p>Total Teams</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏏</div>
+                <div class="stat-content">
+                    <h3 id="total-players">0</h3>
+                    <p>Total Players</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚔️</div>
+                <div class="stat-content">
+                    <h3 id="total-matches">0</h3>
+                    <p>Total Matches</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                    <h3 id="active-tournaments">0</h3>
+                    <p>Active Tournaments</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('teams')">Teams</button>
+            <button class="tab-btn" onclick="showTab('players')">Players</button>
+            <button class="tab-btn" onclick="showTab('matches')">Matches</button>
+            <button class="tab-btn" onclick="showTab('tournaments')">Tournaments</button>
+            <button class="tab-btn" onclick="showTab('statistics')">Statistics</button>
+            <button class="tab-btn" onclick="showTab('pools')">Pools</button>
+            <button class="tab-btn" onclick="showTab('promoted')">Promoted</button>
+            <button class="tab-btn" onclick="showTab('api')">API Docs</button>
+        </div>
+
+        <!-- Teams Tab -->
+        <div id="teams-tab" class="tab-content active">
+            <div class="section">
+                <h2>Create New Team</h2>
+                <form id="create-team-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Team Name *</label>
+                            <input type="text" id="team-name" required placeholder="e.g., VFSTR Warriors">
+                        </div>
+                        <div class="form-group">
+                            <label>Institute *</label>
+                            <select id="team-institute" required>
+                                <option value="">Select Institute</option>
+                                <option value="VFSTR">VFSTR</option>
+                                <option value="VLITS">VLITS</option>
+                                <option value="VPC">VPC</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Captain *</label>
+                            <input type="text" id="team-captain" required placeholder="Captain Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Vice Captain *</label>
+                            <input type="text" id="team-vice-captain" required placeholder="Vice Captain Name">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Team</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>All Teams</h2>
+                    <button onclick="loadTeams()" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div class="filter-bar">
+                    <select id="filter-institute" onchange="filterTeams()">
+                        <option value="">All Institutes</option>
+                        <option value="VFSTR">VFSTR</option>
+                        <option value="VLITS">VLITS</option>
+                        <option value="VPC">VPC</option>
+                    </select>
+                </div>
+                <div id="teams-list" class="cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- Players Tab -->
+        <div id="players-tab" class="tab-content">
+            <div class="section">
+                <h2>Add New Player</h2>
+                <form id="create-player-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Select Team *</label>
+                            <select id="player-team-id" required>
+                                <option value="">Select Team</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Player Name *</label>
+                            <input type="text" id="player-name" required placeholder="Player Name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Registration Number *</label>
+                            <input type="text" id="player-reg-number" required placeholder="e.g., 21BCE1001">
+                        </div>
+                        <div class="form-group">
+                            <label>Year *</label>
+                            <input type="number" id="player-year" required min="1" max="4" placeholder="1-4">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Branch *</label>
+                            <input type="text" id="player-branch" required placeholder="e.g., CSE">
+                        </div>
+                        <div class="form-group">
+                            <label>Section *</label>
+                            <input type="text" id="player-section" required placeholder="e.g., A">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Mobile Number *</label>
+                            <input type="tel" id="player-mobile" required pattern="[0-9]{10}" placeholder="10-digit number">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Player</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>All Players</h2>
+                    <button onclick="loadPlayers()" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div class="filter-bar">
+                    <select id="filter-team" onchange="filterPlayers()">
+                        <option value="">All Teams</option>
+                    </select>
+                </div>
+                <div id="players-list" class="table-container"></div>
+            </div>
+        </div>
+
+        <!-- Pools Tab -->
+        <div id="pools-tab" class="tab-content">
+            <div class="section">
+                <h2>Assign Team to Pool</h2>
+                <form id="assign-pool-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Select Team *</label>
+                            <select id="pool-team-id" required>
+                                <option value="">Select Team</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pool Number *</label>
+                            <input type="number" id="pool-number" required min="1" max="8" placeholder="1-8">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Assign to Pool</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <h2>View Pools</h2>
+                <div class="pools-grid">
+                    <div class="pool-card" onclick="loadPoolTeams(1)">
+                        <h3>Pool 1</h3>
+                        <p id="pool-1-count">0 teams</p>
+                    </div>
+                    <div class="pool-card" onclick="loadPoolTeams(2)">
+                        <h3>Pool 2</h3>
+                        <p id="pool-2-count">0 teams</p>
+                    </div>
+                    <div class="pool-card" onclick="loadPoolTeams(3)">
+                        <h3>Pool 3</h3>
+                        <p id="pool-3-count">0 teams</p>
+                    </div>
+                    <div class="pool-card" onclick="loadPoolTeams(4)">
+                        <h3>Pool 4</h3>
+                        <p id="pool-4-count">0 teams</p>
+                    </div>
+                    <div class="pool-card" onclick="loadPoolTeams(5)">
+                        <h3>Pool 5</h3>
+                        <p id="pool-5-count">0 teams</p>
+                    </div>
+                    <div class="pool-card" onclick="loadPoolTeams(6)">
+                        <h3>Pool 6</h3>
+                        <p id="pool-6-count">0 teams</p>
+                    </div>
+                    <div class="pool-card" onclick="loadPoolTeams(7)">
+                        <h3>Pool 7</h3>
+                        <p id="pool-7-count">0 teams</p>
+                    </div>
+                    <div class="pool-card" onclick="loadPoolTeams(8)">
+                        <h3>Pool 8</h3>
+                        <p id="pool-8-count">0 teams</p>
+                    </div>
+                </div>
+                <div id="pool-details" class="section"></div>
+            </div>
+        </div>
+
+        <!-- Promoted Tab -->
+        <div id="promoted-tab" class="tab-content">
+            <div class="section">
+                <div class="section-header">
+                    <h2>Promoted Teams</h2>
+                    <button onclick="loadPromotedTeams()" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div id="promoted-list" class="cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- Matches Tab -->
+        <div id="matches-tab" class="tab-content">
+            <div class="section">
+                <h2>Schedule New Match</h2>
+                <form id="create-match-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Team 1 *</label>
+                            <select id="match-team1" required>
+                                <option value="">Select Team 1</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Team 2 *</label>
+                            <select id="match-team2" required>
+                                <option value="">Select Team 2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Match Date & Time *</label>
+                            <input type="datetime-local" id="match-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Venue *</label>
+                            <input type="text" id="match-venue" required placeholder="e.g., VFSTR Ground">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Match Type *</label>
+                            <select id="match-type" required>
+                                <option value="POOL">Pool Match</option>
+                                <option value="QUARTER_FINAL">Quarter Final</option>
+                                <option value="SEMI_FINAL">Semi Final</option>
+                                <option value="FINAL">Final</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pool Number</label>
+                            <input type="number" id="match-pool" min="1" max="8" placeholder="Optional">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Schedule Match</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>All Matches</h2>
+                    <div>
+                        <select id="filter-match-status" onchange="filterMatches()">
+                            <option value="">All Statuses</option>
+                            <option value="SCHEDULED">Scheduled</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="COMPLETED">Completed</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                        <button onclick="loadMatches()" class="btn btn-secondary">Refresh</button>
+                    </div>
+                </div>
+                <div id="matches-list" class="cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- Tournaments Tab -->
+        <div id="tournaments-tab" class="tab-content">
+            <div class="section">
+                <h2>Create New Tournament</h2>
+                <form id="create-tournament-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tournament Name *</label>
+                            <input type="text" id="tournament-name" required placeholder="e.g., Mahotsav Champions League">
+                        </div>
+                        <div class="form-group">
+                            <label>Location *</label>
+                            <input type="text" id="tournament-location" required placeholder="e.g., VFSTR Campus">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date *</label>
+                            <input type="date" id="tournament-start" required>
+                        </div>
+                        <div class="form-group">
+                            <label>End Date *</label>
+                            <input type="date" id="tournament-end" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Max Teams</label>
+                            <input type="number" id="tournament-max-teams" min="2" placeholder="Maximum teams allowed">
+                        </div>
+                        <div class="form-group">
+                            <label>Entry Fee</label>
+                            <input type="number" id="tournament-entry-fee" min="0" step="0.01" placeholder="Entry fee per team">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="tournament-description" rows="3" placeholder="Tournament description..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Tournament</button>
+                </form>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>All Tournaments</h2>
+                    <button onclick="loadTournaments()" class="btn btn-secondary">Refresh</button>
+                </div>
+                <div id="tournaments-list" class="cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div id="statistics-tab" class="tab-content">
+            <div class="section">
+                <h2>Player Statistics</h2>
+                <div class="stats-tabs">
+                    <button class="stat-tab-btn active" onclick="showStatTab('batsmen')">Top Batsmen</button>
+                    <button class="stat-tab-btn" onclick="showStatTab('bowlers')">Top Bowlers</button>
+                    <button class="stat-tab-btn" onclick="showStatTab('fielders')">Top Fielders</button>
+                </div>
+                
+                <div id="batsmen-stats" class="stat-content-tab active">
+                    <div class="section-header">
+                        <h3>🏏 Top Batsmen</h3>
+                        <button onclick="loadTopBatsmen()" class="btn btn-secondary">Refresh</button>
+                    </div>
+                    <div id="batsmen-list" class="table-container"></div>
+                </div>
+
+                <div id="bowlers-stats" class="stat-content-tab">
+                    <div class="section-header">
+                        <h3>⚾ Top Bowlers</h3>
+                        <button onclick="loadTopBowlers()" class="btn btn-secondary">Refresh</button>
+                    </div>
+                    <div id="bowlers-list" class="table-container"></div>
+                </div>
+
+                <div id="fielders-stats" class="stat-content-tab">
+                    <div class="section-header">
+                        <h3>🧤 Top Fielders</h3>
+                        <button onclick="loadTopFielders()" class="btn btn-secondary">Refresh</button>
+                    </div>
+                    <div id="fielders-list" class="table-container"></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Add/Update Player Statistics</h2>
+                <form id="update-stats-form" class="form">
+                    <div class="form-group">
+                        <label>Select Player *</label>
+                        <select id="stats-player-id" required>
+                            <option value="">Select Player</option>
+                        </select>
+                    </div>
+                    <h3>Batting Stats</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Runs Scored</label>
+                            <input type="number" id="stats-runs" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Balls Faced</label>
+                            <input type="number" id="stats-balls-faced" min="0" value="0">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fours</label>
+                            <input type="number" id="stats-fours" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Sixes</label>
+                            <input type="number" id="stats-sixes" min="0" value="0">
+                        </div>
+                    </div>
+                    <h3>Bowling Stats</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Wickets</label>
+                            <input type="number" id="stats-wickets" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Runs Conceded</label>
+                            <input type="number" id="stats-runs-conceded" min="0" value="0">
+                        </div>
+                    </div>
+                    <h3>Fielding Stats</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Catches</label>
+                            <input type="number" id="stats-catches" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Run Outs</label>
+                            <input type="number" id="stats-runouts" min="0" value="0">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Statistics</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- API Documentation Tab -->
+        <div id="api-tab" class="tab-content">
+            <div class="section">
+                <h2>API Documentation & Tools</h2>
+                <div class="api-links">
+                    <div class="api-card">
+                        <h3>📚 Swagger UI</h3>
+                        <p>Interactive API documentation with try-it-out functionality</p>
+                        <a href="/swagger-ui.html" target="_blank" class="btn btn-primary">Open Swagger UI</a>
+                    </div>
+                    <div class="api-card">
+                        <h3>📖 OpenAPI Docs</h3>
+                        <p>OpenAPI specification in JSON format</p>
+                        <a href="/api-docs" target="_blank" class="btn btn-primary">View API Docs</a>
+                    </div>
+                    <div class="api-card">
+                        <h3>❤️ Health Check</h3>
+                        <p>Application health status and monitoring</p>
+                        <a href="/actuator/health" target="_blank" class="btn btn-primary">Check Health</a>
+                    </div>
+                    <div class="api-card">
+                        <h3>📊 Export Data</h3>
+                        <p>Export teams and players to Excel</p>
+                        <div style="margin-top: 10px;">
+                            <a href="/api/export/teams" class="btn btn-secondary" download>Export Teams</a>
+                            <a href="/api/export/players" class="btn btn-secondary" download>Export Players</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Quick API Reference</h2>
+                <div class="api-reference">
+                    <div class="api-section">
+                        <h3>Teams</h3>
+                        <code>GET /api/teams</code>
+                        <code>POST /api/teams</code>
+                        <code>PUT /api/teams/{id}</code>
+                        <code>DELETE /api/teams/{id}</code>
+                    </div>
+                    <div class="api-section">
+                        <h3>Players</h3>
+                        <code>GET /api/players</code>
+                        <code>POST /api/players/team/{teamId}</code>
+                        <code>GET /api/players/team/{teamId}</code>
+                    </div>
+                    <div class="api-section">
+                        <h3>Matches</h3>
+                        <code>GET /api/matches</code>
+                        <code>POST /api/matches</code>
+                        <code>PUT /api/matches/{id}/score</code>
+                        <code>PUT /api/matches/{matchId}/winner/{winnerId}</code>
+                    </div>
+                    <div class="api-section">
+                        <h3>Tournaments</h3>
+                        <code>GET /api/tournaments</code>
+                        <code>POST /api/tournaments</code>
+                        <code>POST /api/tournaments/{tournamentId}/teams/{teamId}</code>
+                    </div>
+                    <div class="api-section">
+                        <h3>Statistics</h3>
+                        <code>GET /api/statistics/top-batsmen?limit=10</code>
+                        <code>GET /api/statistics/top-bowlers?limit=10</code>
+                        <code>GET /api/statistics/player/{playerId}</code>
+                    </div>
+                    <div class="api-section">
+                        <h3>Dashboard</h3>
+                        <code>GET /api/dashboard/stats</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
